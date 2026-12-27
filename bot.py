@@ -11,7 +11,7 @@ import requests
 from pathlib import Path
 
 # ==================== تنظیمات ====================
-FILE_NAME = "ایران آزاد @XIXVPN.txt"
+FILE_NAME = "@XIXVPN ایران آزاد"
 TUTORIAL_LINK = "https://t.me/xixtot/96"
 DOKME_FILE = "dokme"
 
