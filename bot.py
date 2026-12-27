@@ -11,13 +11,13 @@ import requests
 from pathlib import Path
 
 # ==================== تنظیمات ====================
-SOURCE_URL = "https://raw.githubusercontent.com/XIXV2RAY/XIX-v2ray/refs/heads/main/VIP.txt"
 FILE_NAME = "ایران آزاد @XIXVPN.txt"
 TUTORIAL_LINK = "https://t.me/xixtot/96"
 DOKME_FILE = "dokme"
 
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 CHANNEL_ID = os.getenv("CHANNEL_ID")  # عددی، مثل -100xxxxxxxxxx
+SOURCE_URL = os.getenv("SOURCE_URL")   # لینک فایل منبع (در Secrets)
 
 
 def get_button_info() -> tuple[str, str]:
@@ -33,7 +33,7 @@ def get_button_info() -> tuple[str, str]:
 
 def download_source() -> str:
     """دانلود فایل منبع و برگرداندن محتوای آن"""
-    print(f"در حال دانلود از: {SOURCE_URL}")
+    print("در حال دانلود از منبع...")
     resp = requests.get(SOURCE_URL, timeout=60)
     resp.raise_for_status()
     content = resp.text
@@ -100,8 +100,8 @@ def send_document(file_path: Path, caption: str, button_text: str, button_url: s
 
 
 def main():
-    if not BOT_TOKEN or not CHANNEL_ID:
-        print("خطا: BOT_TOKEN و CHANNEL_ID باید در Secrets تنظیم شوند.")
+    if not BOT_TOKEN or not CHANNEL_ID or not SOURCE_URL:
+        print("خطا: BOT_TOKEN و CHANNEL_ID و SOURCE_URL باید در Secrets تنظیم شوند.")
         sys.exit(1)
 
     # دانلود
